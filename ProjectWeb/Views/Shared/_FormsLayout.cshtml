@@ -1,0 +1,60 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@*
+  Forms layout used for profile completion, create pages and other standalone forms.
+  Uses a green gradient hero (matches the landing screenshot) and centers a white,
+  rounded form card. Includes a small nav with logo and auth buttons.
+*@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>@ViewData["Title"] - Agri‑Sentio</title>
+
+    <link rel="stylesheet" href="~/css/main.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/forms.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+    @RenderSection("Styles", required: false)
+</head>
+<body class="forms-layout">
+    <header class="forms-hero">
+        <nav class="forms-nav container">
+            <a class="logo" asp-controller="Home" asp-action="Index">
+                <i class="fas fa-leaf"></i>
+                <span>Agri-Sentio</span>
+            </a>
+
+        </nav>
+
+        <div class="forms-hero-inner container">
+            <div class="hero-left">
+                <h1>@(ViewData["HeroTitle"] ?? "Forms")</h1>
+                <p class="hero-sub">Fill the form below to continue. We'll guide you through the next steps.</p>
+            </div>
+
+            <div class="hero-visual" aria-hidden="true">
+                <img src="~/lib/resources/hero-bg.png" alt="" />
+            </div>
+        </div>
+    </header>
+
+    <main class="forms-main container">
+        <div class="form-card">
+            @RenderBody()
+        </div>
+    </main>
+
+    <footer class="forms-footer">
+        <div class="container">
+            <small>&copy; @DateTime.UtcNow.Year Agri‑Sentio — Empowering modern farming</small>
+        </div>
+    </footer>
+
+    <script src="~/js/app.js" asp-append-version="true"></script>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

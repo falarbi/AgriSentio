@@ -1,0 +1,44 @@
+/* officer.css
+   Minor overrides for the officer list layout: slightly stronger left padding to accommodate the officer sidebar,
+   and a distinct accent for the top breadcrumb when showing "Farmers in {region}".
+*/
+
+.officer-list-layout .main-content {
+    margin-left: 240px; /* ensure content starts after the sidebar (matches list.css sidebar width) */
+    padding: 20px 24px 48px;
+    max-width: 1200px;
+}
+
+.officer-list-layout .breadcrumb {
+    color: #4b5563;
+    margin-top: 8px;
+    font-size: 0.95rem;
+}
+
+    .officer-list-layout .breadcrumb strong {
+        color: #0f766e; /* darker teal accent for region name */
+    }
+
+/* Highlight the sidebar "Farmers" item a bit more for officer context */
+.sidebar-nav .nav-item.active {
+    background: linear-gradient(90deg, rgba(31,191,155,0.08), rgba(31,191,155,0.02));
+    color: #0f766e;
+    font-weight: 700;
+}
+
+/* Slightly different card spacing for officer pages */
+.officer-list-layout .list-card {
+    padding: 20px;
+}
+
+/* Responsive: collapse the sidebar on smaller screens */
+@media (max-width: 900px) {
+    .officer-list-layout .main-content {
+        margin-left: 0;
+        padding: 12px;
+    }
+
+    .sidebar {
+        display: none;
+    }
+}

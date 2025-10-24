@@ -1,0 +1,35 @@
+﻿@model IEnumerable<ProjectWeb.Models.Data.ViewModels.FarmerViewModel>
+@{
+    ViewData["Title"] = "Farmers in my region";
+    Layout = "~/Views/Shared/_OfficerListLayout.cshtml";
+}
+
+<h2>Farmers in my region</h2>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Farmer ID</th>
+            <th>Name</th>
+            <th>Location</th>
+            <th>Region</th>
+            <th>User Email</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var f in Model)
+    {
+        <tr>
+            <td>@f.Farmerid</td>
+            <td>@(f.Firstname + " " + f.Lastname)</td>
+            <td>@f.Location</td>
+            <td>@f.Region</td>
+            <td>@f.UserEmail</td>
+            <td>
+                <a asp-controller="Farmer" asp-action="Details" asp-route-id="@f.Farmerid">Details</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

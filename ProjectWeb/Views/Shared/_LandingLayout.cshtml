@@ -1,0 +1,260 @@
+﻿@using ProjectWeb.Models.Data.ViewModels
+@{
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    @await Html.PartialAsync("_FlashMessages")
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agri-Sentio - Smart Farm Management</title>
+    <link rel="stylesheet" href="~/css/main.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/auth.css" asp-append-version="true" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="hero-section">
+        <nav class="navbar" id="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <i class="fas fa-leaf"></i>
+                    <span>Agri-Sentio</span>
+                </div>
+
+                <div class="nav-links">
+                    <a href="#features">Features</a>
+                    <a href="#about">About</a>
+                    <a href="#contact">Contact</a>
+                </div>
+
+                @* Auth buttons are placed in the nav as a normal flex item and positioned to the far right using CSS (no fixed/floating). *@
+                <div class="auth-group" aria-hidden="false">
+                    <button class="auth-btn login" id="navLoginBtn" aria-label="Login" title="Login"
+                            onclick="openAuthModal('login')" onkeydown="if(event.key==='Enter'||event.key===' ') openAuthModal('login')">
+                        <i class="fas fa-sign-in-alt"></i><span>Login</span>
+                    </button>
+
+                    <button class="auth-btn register" id="navRegisterBtn" aria-label="Register" title="Register"
+                            onclick="openAuthModal('register')" onkeydown="if(event.key==='Enter'||event.key===' ') openAuthModal('register')">
+                        <i class="fas fa-user-plus"></i><span>Register</span>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>Smart Farm Management<br>Powered by AI</h1>
+                <p>Record crop data, visualize yields, and identify diseases with our intelligent platform designed specifically for modern farmers.</p>
+                <div class="hero-buttons">
+                    <button class="btn-primary btn-large btn-gradient" onclick="openAuthModal('login')">
+                        <i class="fas fa-rocket"></i>
+                        Start Free Trial
+                    </button>
+                    <button class="btn-secondary btn-large" onclick="scrollToFeatures()">
+                        <i class="fas fa-play"></i>
+                        Learn More
+                    </button>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="hero-visual">
+                    <img src="~/lib/resources/hero-bg.png" alt="Modern Agriculture" loading="lazy">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @RenderBody()
+
+    <!-- Features / About / Footer unchanged -->
+    <section id="features" class="features-section">
+        <div class="container">
+            <h2>Revolutionary Features for Modern Agriculture</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-clipboard-list"></i></div>
+                    <h3>Record Farm Data</h3>
+                    <p>Track crop types, yields, disease notes, and photos in one centralized platform.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-chart-line"></i></div>
+                    <h3>Visualize Yields</h3>
+                    <p>Generate insightful charts and graphs to understand your farm's performance over time.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-microscope"></i></div>
+                    <h3>Disease Detection</h3>
+                    <p>AI-powered disease identification using advanced image analysis technology.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-cloud"></i></div>
+                    <h3>Cloud Storage</h3>
+                    <p>Secure cloud storage for all your farm data and images, accessible from anywhere.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about-section">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>About Agri-Sentio</h2>
+                    <p>Agri-Sentio is designed to empower farmers with cutting-edge technology. Our platform combines traditional farming wisdom with modern AI to help you make data-driven decisions.</p>
+                    <p>From small family farms to large agricultural operations, we provide the tools you need to optimize yields, identify problems early, and maintain detailed records for better crop management.</p>
+                </div>
+                <div class="about-image">
+                    <div class="about-placeholder">
+                        <i class="fas fa-tractor"></i>
+                        <p>Modern Farming Technology</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Agri-Sentio. All rights reserved. Empowering farmers through technology.</p>
+        </div>
+    </footer>
+
+    <!-- Authentication Modal (tabbed login/register) -->
+    <div id="authModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-content" role="document">
+            <div class="modal-header">
+                <h2 id="modalTitle">Welcome to Agri-Sentio</h2>
+                <span class="close" onclick="closeAuthModal()" aria-label="Close">&times;</span>
+            </div>
+
+            <div class="auth-tabs" role="tablist" aria-label="Authentication tabs">
+                <button class="tab-btn" id="tabLoginBtn" onclick="switchAuthTab('login')" role="tab" aria-controls="loginPane">Login</button>
+                <button class="tab-btn" id="tabRegisterBtn" onclick="switchAuthTab('register')" role="tab" aria-controls="registerPane">Register</button>
+            </div>
+
+            <div id="loginPane" class="tab-pane" role="tabpanel" aria-labelledby="tabLoginBtn">
+                @await Html.PartialAsync("_LoginPartial", new LoginViewModel())
+            </div>
+
+            <div id="registerPane" class="tab-pane" role="tabpanel" aria-labelledby="tabRegisterBtn">
+                @await Html.PartialAsync("_RegisterPartial", new ProjectWeb.Models.Data.ViewModels.UserViewModel())
+            </div>
+
+            <div id="authError" class="error-message" style="margin-top:8px;"></div>
+        </div>
+    </div>
+
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="spinner"></div>
+        <p>Processing...</p>
+    </div>
+
+    <script src="~/js/home.js" asp-append-version="true"></script>
+    <script>
+        (function () {
+            var el = document.getElementById('flash-success');
+            if (!el) return;
+            // auto-hide after 5 seconds
+            setTimeout(function () {
+                if (el) el.style.transition = 'opacity .3s ease'; el.style.opacity = '0';
+                setTimeout(function () { if (el) el.style.display = 'none'; }, 350);
+            }, 5000);
+        })();
+    </script>
+
+    <script>
+        // Open/close modal and switch tab functions (unchanged)
+        function openAuthModal(tab) {
+            var m = document.getElementById('authModal');
+            if (!m) return;
+            m.style.display = 'flex';
+            switchAuthTab(tab || 'login');
+            setTimeout(function() {
+                var pane = document.querySelector('.tab-pane.active');
+                if (pane) {
+                    var input = pane.querySelector('input');
+                    if (input) input.focus();
+                }
+            }, 50);
+        }
+
+        function closeAuthModal() {
+            var m = document.getElementById('authModal');
+            if (!m) return;
+            m.style.display = 'none';
+        }
+
+        function switchAuthTab(name) {
+            var loginBtn = document.getElementById('tabLoginBtn');
+            var regBtn = document.getElementById('tabRegisterBtn');
+            var loginPane = document.getElementById('loginPane');
+            var registerPane = document.getElementById('registerPane');
+
+            if (name === 'register') {
+                regBtn.classList.add('active');
+                loginBtn.classList.remove('active');
+                registerPane.classList.add('active');
+                loginPane.classList.remove('active');
+                populateRoleSelectIfNeeded();
+            } else {
+                loginBtn.classList.add('active');
+                regBtn.classList.remove('active');
+                loginPane.classList.add('active');
+                registerPane.classList.remove('active');
+            }
+        }
+
+        // click outside to close
+        window.addEventListener('click', function(e) {
+            var m = document.getElementById('authModal');
+            if (!m) return;
+            if (e.target === m) closeAuthModal();
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closeAuthModal();
+        });
+
+        // populate role select for register partial (if present)
+        var rolesLoaded = false;
+        function populateRoleSelectIfNeeded() {
+            if (rolesLoaded) return;
+            var select = document.getElementById('RegisterRoleSelect');
+            if (!select) return;
+
+            fetch('@Url.Action("GetRoles", "User")', { credentials: 'same-origin' })
+                .then(function (res) {
+                    if (!res.ok) throw new Error('Network response was not ok');
+                    return res.json();
+                })
+                .then(function (data) {
+                    select.innerHTML = '';
+                    data.forEach(function (r) {
+                        var opt = document.createElement('option');
+                        opt.value = r.value;
+                        opt.textContent = r.text;
+                        select.appendChild(opt);
+                    });
+                    rolesLoaded = true;
+                })
+                .catch(function (err) {
+                    console.error('Failed to load roles for register select', err);
+                    var errEl = document.getElementById('authError');
+                    if (errEl) errEl.textContent = 'Unable to load roles. Try again later.';
+                });
+        }
+
+        // optional: open modal on URL param
+        (function initAuthModalFromUrl() {
+            var params = new URLSearchParams(window.location.search);
+            if (params.get('auth') === 'register') openAuthModal('register');
+            else if (params.get('auth') === 'login') openAuthModal('login');
+        }());
+    </script>
+
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

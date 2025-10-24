@@ -1,0 +1,51 @@
+﻿@model ProjectWeb.Models.Data.ViewModels.OfficerViewModel
+
+@{
+    ViewData["Title"] = "Edit Profile";
+    Layout = "~/Views/Shared/_FormsLayout.cshtml"; // or your preferred layout
+}
+
+<h2>Edit Profile</h2>
+
+<form asp-action="EditProfile" method="post">
+    @Html.AntiForgeryToken()
+    <input asp-for="Userid" type="hidden" />
+
+    <div class="mb-3">
+        <label class="form-label">Name</label>
+        <input class="form-control" value="@Model.UserName" readonly />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Email</label>
+        <input class="form-control" value="@Model.UserEmail" readonly />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Region" class="form-label"></label>
+        <input asp-for="Region" class="form-control" id="RegionInput" />
+        <span asp-validation-for="Region" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Department" class="form-label"></label>
+        <input asp-for="Department" class="form-control" />
+        <span asp-validation-for="Department" class="text-danger"></span>
+    </div>
+
+    <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Save</button>
+        <a asp-action="Dashboard" asp-controller="Officer" class="btn btn-secondary">Cancel</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        // autofocus the region field when page loads
+        (function () {
+            var el = document.getElementById('RegionInput');
+            if (el) el.focus();
+        })();
+    </script>
+}

@@ -1,0 +1,48 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model ProjectWeb.Models.Data.ViewModels.FarmerViewModel
+
+@{
+    ViewData["Title"] = "Complete Farmer Profile";
+    ViewData["HeroTitle"] = "Complete Farmer Profile";
+    Layout = "~/Views/Shared/_FormsLayout.cshtml";
+}
+<h2 class="h4" style="margin-bottom:6px">Complete your Farmer profile</h2>
+<p class="text-muted" style="margin-bottom:18px">Please confirm your name and enter your Location and Region.</p>
+
+<form asp-action="CompleteProfile" method="post">
+    <div class="mb-3">
+        <label class="form-label">First name</label>
+        <input asp-for="Firstname" class="form-control" readonly />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Last name</label>
+        <input asp-for="Lastname" class="form-control" readonly />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Location" class="form-label"></label>
+        <input asp-for="Location" class="form-control" />
+        <span asp-validation-for="Location" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Region" class="form-label"></label>
+        <input asp-for="Region" class="form-control" />
+        <span asp-validation-for="Region" class="text-danger"></span>
+    </div>
+
+    <input asp-for="Userid" type="hidden" />
+    <div class="mb-3">
+        <button type="submit" class="btn btn-primary">Complete Profile</button>
+        <a asp-action="Login" asp-controller="User" class="btn btn-secondary">Cancel</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,129 @@
+﻿@*
+  Layout: _OfficerListLayout.cshtml
+  Purpose: layout for Officer pages that show lists of Farmers in the Officer's region.
+  Adds a default "Back to Dashboard" button in the header actions area that routes to
+  the appropriate Dashboard based on the current user's role stored in session.
+*@
+@using System
+@{
+    Layout = null;
+    var currentController = (ViewContext.RouteData.Values["controller"]?.ToString() ?? "").ToLowerInvariant();
+    var currentAction = (ViewContext.RouteData.Values["action"]?.ToString() ?? "").ToLowerInvariant();
+
+    // Prefer session role, fallback to route inspection.
+    var role = Context?.Session?.GetString("Role") ?? "";
+    var isOfficer = role.Equals("Officer", StringComparison.OrdinalIgnoreCase) || currentController == "officer";
+
+    // Resolve dashboard target depending on role
+    string dashboardController;
+    string dashboardAction;
+    if (role.Equals("Officer", StringComparison.OrdinalIgnoreCase)) { dashboardController = "Officer"; dashboardAction = "Dashboard"; }
+    else if (role.Equals("Farmer", StringComparison.OrdinalIgnoreCase)) { dashboardController = "Farmer"; dashboardAction = "Dashboard"; }
+    else { dashboardController = "Home"; dashboardAction = "Index"; }
+
+    // Region from view data (optional)
+    var regionName = (ViewData["RegionName"] ?? ViewBag.Region ?? "").ToString();
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>@ViewData["Title"] - Agri‑Sentio</title>
+
+    <link rel="stylesheet" href="~/css/main.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/list.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/officer.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+    @RenderSection("Styles", required: false)
+</head>
+<body class="officer-list-layout">
+    <aside class="sidebar" role="navigation" aria-label="Officer navigation">
+        <div class="sidebar-header">
+            <a class="logo" asp-controller="Home" asp-action="Index">
+                <i class="fas fa-leaf"></i>
+                <span>Agri‑Sentio</span>
+            </a>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a class="nav-item @(currentController == "officer" && currentAction == "dashboard" ? "active" : "")" asp-controller="Officer" asp-action="Dashboard">
+                <i class="fas fa-tachometer-alt"></i><span>Overview</span>
+            </a>
+
+            <a class="nav-item @(currentController == "officer" && currentAction == "farmers" ? "active" : "")" asp-controller="Officer" asp-action="Farmers">
+                <i class="fas fa-users"></i><span>Farmers</span>
+            </a>
+
+            <a class="nav-item @(currentController == "disease" && currentAction == "index" ? "active" : "")" asp-controller="Disease" asp-action="Index">
+                <i class="fas fa-notes-medical"></i><span>Diseases</span>
+            </a>
+
+            <a class="nav-item @(currentController == "officer" && currentAction == "insights" ? "active" : "")" asp-controller="Officer" asp-action="Insights">
+                <i class="fas fa-chart-bar"></i><span>Insights</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer" role="contentinfo">
+            <form asp-controller="User" asp-action="Logout" method="post" style="margin:0;">
+                @Html.AntiForgeryToken()
+                <button type="submit" class="nav-item" title="Logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </button>
+            </form>
+        </div>
+    </aside>
+
+    <main class="main-content" role="main" aria-labelledby="pageTitle">
+        <header class="list-header">
+            <div class="container">
+                <div class="header-row">
+                    <h1 id="pageTitle" class="page-title">@ViewData["Title"]</h1>
+                    <div class="header-actions">
+                        @* If the page provides a HeaderActions section, render it.
+                           Otherwise render the default Back to Dashboard button that routes
+                           to the appropriate dashboard depending on role. *@
+                        @if (IsSectionDefined("HeaderActions"))
+                        {
+                            @RenderSection("HeaderActions")
+                        }
+                        else
+                        {
+                            <a asp-controller="@dashboardController" asp-action="@dashboardAction" class="btn btn-secondary">Back to Dashboard</a>
+                        }
+                    </div>
+                </div>
+
+                <div class="breadcrumb">
+                    <a asp-controller="Home" asp-action="Index">Home</a>
+                    <span class="sep">/</span>
+                    @if (!String.IsNullOrWhiteSpace(regionName))
+                    {
+                        <span>Farmers in <strong>@regionName</strong></span>
+                    }
+                    else
+                    {
+                        <span>@ViewData["Title"]</span>
+                    }
+                </div>
+            </div>
+        </header>
+
+        <div class="container list-content">
+            <div class="list-card">
+                @RenderBody()
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <small>&copy; @DateTime.UtcNow.Year Agri‑Sentio</small>
+        </div>
+    </footer>
+
+    <script src="~/js/app.js" asp-append-version="true"></script>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

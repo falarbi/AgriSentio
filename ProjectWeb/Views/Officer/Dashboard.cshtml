@@ -1,0 +1,64 @@
+﻿@model ProjectWeb.Models.Data.ProjectWorkContext.Officer
+@{
+    Layout = "~/Views/Shared/_GeneralDashboardLayout.cshtml";
+    ViewData["Title"] = "Officer Dashboard";
+}
+
+<section class="container mt-4">
+    <header class="d-flex align-items-center mb-4">
+        <div>
+            <h2 class="mb-0">Welcome, @Model.User?.Firstname @Model.User?.Lastname!</h2>
+            <p class="text-muted mb-0">You are managing the <strong>@Model.Region</strong> region.</p>
+        </div>
+
+        <div style="flex:1"></div>
+
+        @* Keep page-level actions (not the header My Crops/Add Crop buttons which layout hides on Officer Dashboard) *@
+        <div>
+            <a asp-controller="Officer" asp-action="Farmers" class="btn btn-outline-secondary btn-small me-2">View Farmers</a>
+            <a asp-controller="Officer" asp-action="Insights" class="btn btn-outline-secondary btn-small">Insights</a>
+        </div>
+    </header>
+
+    <hr />
+
+    <section class="quick-actions mb-5">
+        <h3 class="h4 mb-3">Quick Actions</h3>
+
+        <div class="actions-grid">
+            <a class="action-tile tile-large" asp-controller="Officer" asp-action="Farmers" role="button" aria-label="View farmers">
+                <div class="tile-icon square" aria-hidden="true">
+                    <i class="fas fa-users"></i>
+                </div>
+
+                <div class="tile-body center">
+                    <h4 class="tile-title">View Farmers</h4>
+                    <p class="tile-sub">Open the farmers list for your assigned region.</p>
+                </div>
+            </a>
+
+            <a class="action-tile tile-large" asp-controller="Officer" asp-action="Insights" role="button" aria-label="View insights">
+                <div class="tile-icon square" aria-hidden="true">
+                    <i class="fas fa-chart-pie"></i>
+                </div>
+
+                <div class="tile-body center">
+                    <h4 class="tile-title">View Insights</h4>
+                    <p class="tile-sub">Analyze your regional farm data.</p>
+                </div>
+            </a>
+
+            @* View Diseases now appears under Quick Actions and is styled like the other tiles *@
+            <a class="action-tile tile-large" asp-controller="Disease" asp-action="Index" role="button" aria-label="View diseases">
+                <div class="tile-icon square" aria-hidden="true">
+                    <i class="fas fa-notes-medical"></i>
+                </div>
+
+                <div class="tile-body center">
+                    <h4 class="tile-title">View Diseases</h4>
+                    <p class="tile-sub">Access and manage crop disease data.</p>
+                </div>
+            </a>
+        </div>
+    </section>
+</section>

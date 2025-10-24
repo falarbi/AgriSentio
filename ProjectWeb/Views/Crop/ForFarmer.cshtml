@@ -1,0 +1,44 @@
+﻿@model IEnumerable<ProjectWeb.Models.Data.ViewModels.CropViewModel>
+
+@{
+    ViewData["Title"] = "Crops";
+    Layout = "~/Views/Shared/_ListLayout.cshtml";
+}
+
+@section HeaderActions {
+    <a asp-action="Create" class="btn btn-success">Create Crop</a>
+}
+
+<h2 class="sr-only">Crops list</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Crop ID</th>
+            <th>Name</th>
+            <th>Farmer</th>
+            <th>Farmer Email</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var c in Model)
+        {
+            <tr>
+                <td>@c.Cropid</td>
+                <td>@c.Cropname</td>
+                <td>@c.FarmerName</td>
+                <td>@c.FarmerEmail</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@c.Cropid">Details</a> |
+                    <a asp-action="Edit" asp-route-id="@c.Cropid">Edit</a> |
+                    <a asp-action="Delete" asp-route-id="@c.Cropid">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<div class="text-center mt-3">
+    <a asp-action="Dashboard" asp-controller="Farmer" class="btn btn-primary">Back to Dashboard</a>
+</div>

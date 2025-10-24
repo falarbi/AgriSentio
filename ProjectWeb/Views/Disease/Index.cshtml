@@ -1,0 +1,86 @@
+﻿@model IEnumerable<ProjectWeb.Models.Data.ViewModels.DiseaseViewModel>
+
+@{
+    // Choose layout depending on the signed-in user's role (session). If session is missing,
+    // fall back to the farmer-facing list layout.
+    var role = Context?.Session?.GetString("Role") ?? "";
+    var isOfficer = role.Equals("Officer", StringComparison.OrdinalIgnoreCase);
+
+    Layout = isOfficer
+        ? "~/Views/Shared/_OfficerListLayout.cshtml"
+        : "~/Views/Shared/_ListLayout.cshtml";
+
+    ViewData["Title"] = "Diseases";
+}
+
+@section HeaderActions {
+    <a asp-action="Create" class="btn btn-success">Create New</a>
+}
+<p>
+    <a asp-action="Dashboard" class="btn btn-secondary">Back to Dashboard</a>
+</p>
+
+
+<h2 class="sr-only">Diseases</h2>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success" role="status" style="margin-bottom:12px; padding:10px 14px; border-radius:8px; border:1px solid rgba(6,22,40,0.04);">
+        @TempData["Success"]
+    </div>
+}
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(m => m.First().Diseasename)
+            </th>
+            <th>
+                @Html.DisplayNameFor(m => m.First().Symptoms)
+            </th>
+            <th>
+                @Html.DisplayNameFor(m => m.First().Description)
+            </th>
+            <th>
+                @Html.DisplayNameFor(m => m.First().Prevention)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (!Model.Any())
+        {
+            <tr>
+                <td colspan="5" style="padding:18px; text-align:center; color:#6b7280;">
+                    No diseases found. Click "Create New" to add one.
+                </td>
+            </tr>
+        }
+        else
+        {
+            foreach (var item in Model)
+            {
+                <tr>
+                    <td style="vertical-align:middle;">
+                        @Html.DisplayFor(modelItem => item.Diseasename)
+                    </td>
+                    <td style="vertical-align:middle;">
+                        @Html.DisplayFor(modelItem => item.Symptoms)
+                    </td>
+                    <td style="vertical-align:middle;">
+                        @Html.DisplayFor(modelItem => item.Description)
+                    </td>
+                    <td style="vertical-align:middle;">
+                        @Html.DisplayFor(modelItem => item.Prevention)
+                    </td>
+                    <td style="vertical-align:middle;">
+                        <a asp-action="Edit" asp-route-id="@item.Diseaseid">Edit</a> |
+                        <a asp-action="Details" asp-route-id="@item.Diseaseid">Details</a> |
+                        <a asp-action="Delete" asp-route-id="@item.Diseaseid">Delete</a>
+                    </td>
+                </tr>
+            }
+        }
+    </tbody>
+</table>

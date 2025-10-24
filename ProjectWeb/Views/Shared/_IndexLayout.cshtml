@@ -1,0 +1,92 @@
+﻿@*
+  _IndexLayout.cshtml
+  Landing / Index layout that matches the screenshot: green-teal diagonal gradient hero,
+  top nav with logo and auth buttons, large hero left copy and right visual, and a main content area.
+  Usage: set Layout = "~/Views/Shared/_IndexLayout.cshtml" in Views/Home/Index.cshtml
+*@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>@ViewData["Title"] - Agri‑Sentio</title>
+
+    <link rel="stylesheet" href="~/css/main.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/index.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+    @RenderSection("Styles", required: false)
+</head>
+<body class="index-layout">
+    <header class="index-header">
+        <div class="container header-inner">
+            <a class="brand" asp-controller="Home" asp-action="Index">
+                <i class="fas fa-leaf"></i>
+                <span>Agri‑Sentio</span>
+            </a>
+
+            <nav class="top-nav" role="navigation" aria-label="Primary">
+                <a href="#features">Features</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+            </nav>
+
+            <div class="auth-actions">
+                <a class="btn btn-outline" asp-controller="User" asp-action="Login"><i class="fas fa-sign-in-alt"></i> Login</a>
+                <a class="btn btn-register" asp-controller="User" asp-action="Create"><i class="fas fa-user-plus"></i> Register</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="index-hero" role="region" aria-label="Hero">
+        <div class="container hero-inner">
+            <div class="hero-left">
+                <h1>@(ViewData["HeroTitle"] ?? "Smart Farm Management\nPowered by AI")</h1>
+                <p class="hero-sub">
+                    @(ViewData["HeroSubtitle"] ?? "Record crop data, visualize yields, and identify diseases with our intelligent platform designed specifically for modern farmers.")
+                </p>
+
+                <div class="hero-ctas">
+                    <a class="btn btn-primary btn-cta" href="@Url.Action("Create", "User")">
+                        <i class="fas fa-rocket"></i>
+                        Start Free Trial
+                    </a>
+                    <a class="btn btn-outline-cta" href="#features">
+                        <i class="fas fa-play"></i>
+                        Learn More
+                    </a>
+                </div>
+            </div>
+
+            <div class="hero-right" aria-hidden="true">
+                <div class="hero-visual">
+                    @* default image, pages can override by supplying ViewData["HeroImage"] with an <img> tag or CSS background *@
+                    @if (ViewData["HeroImage"] != null)
+                    {
+                        @Html.Raw(ViewData["HeroImage"])
+                    }
+                    else
+                    {
+                        <img src="~/lib/resources/hero-bg.png" alt="Hero visual" loading="lazy" />
+                    }
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main class="index-main container" role="main">
+        @* Optional flash messages partial (if you use TempData for messages) *@
+        @await Html.PartialAsync("_FlashMessages")
+        @RenderBody()
+    </main>
+
+    <footer class="index-footer">
+        <div class="container">
+            <small>&copy; @DateTime.UtcNow.Year Agri‑Sentio. Empowering farmers through technology.</small>
+        </div>
+    </footer>
+
+    <script src="~/js/home.js" asp-append-version="true"></script>
+    <script src="~/js/app.js" asp-append-version="true"></script>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

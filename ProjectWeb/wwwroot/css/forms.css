@@ -1,0 +1,254 @@
+﻿/* Styling for the _FormsLayout and form/table components.
+   Colours and gradients chosen to match the screenshot hero: green-teal gradient. */
+
+:root {
+    --brand-green-1: #1fbf9b; /* bright teal */
+    --brand-green-2: #17b887; /* deeper green */
+    --brand-accent: linear-gradient(135deg, var(--brand-green-2) 0%, var(--brand-green-1) 100%);
+    --card-bg: #ffffff;
+    --muted: #6b7280;
+    --shadow-1: 0 10px 30px rgba(6,22,40,0.06);
+}
+
+/* Resetting some basics (assumes main.css exists for base styles) */
+.forms-layout {
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    color: #0f1724;
+}
+
+/* HERO (top gradient stripe like screenshot) */
+.forms-hero {
+    background: var(--brand-accent);
+    color: #fff;
+    padding: 18px 0 28px;
+    box-shadow: inset 0 -30px 60px rgba(0,0,0,0.02);
+}
+
+.forms-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 6px 0;
+}
+
+    .forms-nav .logo {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        color: #fff;
+        font-weight: 700;
+        text-decoration: none;
+        font-size: 1.15rem;
+    }
+
+        .forms-nav .logo i {
+            font-size: 1.45rem;
+            transform: translateY(-1px);
+            color: #fff;
+        }
+
+    /* auth buttons on the right of nav (ghost + outline) */
+    .forms-nav .nav-actions .btn {
+        margin-left: 10px;
+        padding: 8px 12px;
+        border-radius: 8px;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .forms-nav .btn-outline {
+        background: rgba(255,255,255,0.08);
+        color: #fff;
+        border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .forms-nav .btn-ghost {
+        background: linear-gradient(90deg, rgba(255,255,255,0.12), rgba(255,255,255,0.06));
+        color: #fff;
+        border: none;
+    }
+
+/* Hero inner content: left text + right visual */
+.forms-hero-inner {
+    display: flex;
+    gap: 28px;
+    align-items: center;
+    padding: 28px 0 40px;
+}
+
+    .forms-hero-inner .hero-left h1 {
+        margin: 0;
+        font-size: 2.4rem;
+        font-weight: 800;
+        line-height: 1.02;
+    }
+
+    .forms-hero-inner .hero-sub {
+        margin-top: 12px;
+        color: rgba(255,255,255,0.92);
+        max-width: 48ch;
+        font-weight: 500;
+    }
+
+.hero-visual img {
+    width: 320px;
+    height: auto;
+    border-radius: 14px;
+    box-shadow: 0 20px 40px rgba(8,18,26,0.12);
+    opacity: 0.95;
+}
+
+/* MAIN area: center a white card */
+.forms-main {
+    margin-top: -36px; /* pull up the card over the hero like screenshot */
+    padding-bottom: 48px;
+}
+
+.form-card {
+    background: var(--card-bg);
+    border-radius: 14px;
+    box-shadow: var(--shadow-1);
+    padding: 28px;
+    max-width: 920px;
+    margin: 0 auto;
+    border: 1px solid rgba(6,22,40,0.04);
+}
+
+    /* Form elements */
+    .form-card label {
+        font-weight: 600;
+        color: #0f1724;
+    }
+
+    .form-card .form-control {
+        border-radius: 8px;
+        border: 1px solid rgba(6,22,40,0.06);
+        padding: 10px 12px;
+        width: 100%;
+    }
+
+.form-actions {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-top: 16px;
+}
+
+.btn-primary {
+    background: var(--brand-accent);
+    color: #fff;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(6,22,40,0.08);
+    font-weight: 700;
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid rgba(6,22,40,0.06);
+    padding: 10px 14px;
+    border-radius: 10px;
+}
+
+/* FOOTER */
+.forms-footer {
+    padding: 24px 0;
+    text-align: center;
+    color: var(--muted);
+}
+
+/* ---------- TABLE styles used by Create and other pages ---------- */
+
+/* A table hero card that matches the forms theme */
+.table-card {
+    background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(250,250,250,0.98));
+    border-radius: 12px;
+    padding: 16px;
+    border: 1px solid rgba(6,22,40,0.04);
+    box-shadow: 0 8px 24px rgba(6,22,40,0.04);
+    margin-top: 18px;
+}
+
+    /* Table header accent */
+    .table-card .table-title {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 12px;
+    }
+
+        .table-card .table-title .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--brand-green-2), var(--brand-green-1));
+            box-shadow: 0 6px 12px rgba(31,191,155,0.18);
+        }
+
+    /* Actual table */
+    .table-card table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.95rem;
+    }
+
+    .table-card thead th {
+        text-align: left;
+        padding: 12px 14px;
+        color: #07342b;
+        font-weight: 700;
+        background: linear-gradient(180deg, rgba(31,191,155,0.06), rgba(31,191,155,0.02));
+        border-bottom: 1px solid rgba(6,22,40,0.04);
+    }
+
+    .table-card tbody td {
+        padding: 12px 14px;
+        border-bottom: 1px dashed rgba(6,22,40,0.04);
+        color: #0f1724;
+    }
+
+    .table-card tbody tr:hover {
+        background: rgba(31,191,155,0.02);
+    }
+
+/* Small badges for counts/status using brand colour */
+.badge {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: var(--brand-accent);
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.85rem;
+    box-shadow: 0 6px 12px rgba(6,22,40,0.06);
+}
+
+/* Action links in table */
+.table-actions a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--brand-green-2);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+/* Responsive tweaks */
+@media (max-width: 900px) {
+    .forms-hero-inner {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .hero-visual img {
+        width: 220px;
+    }
+
+    .form-card {
+        margin: 0 16px;
+        max-width: none;
+    }
+}

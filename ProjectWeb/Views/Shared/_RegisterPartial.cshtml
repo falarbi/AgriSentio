@@ -1,0 +1,61 @@
+﻿@model ProjectWeb.Models.Data.ViewModels.UserViewModel
+
+@* Self-contained register form that posts to User/Create.
+   The Role select is populated dynamically by GET /User/GetRoles (JS in layout) *@
+<form asp-action="Create" asp-controller="User" method="post" novalidate>
+    @Html.AntiForgeryToken()
+
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="form-group mb-2">
+        <label asp-for="Firstname" class="control-label"></label>
+        <input asp-for="Firstname" class="form-control" />
+        <span asp-validation-for="Firstname" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-2">
+        <label asp-for="Lastname" class="control-label"></label>
+        <input asp-for="Lastname" class="form-control" />
+        <span asp-validation-for="Lastname" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-2">
+        <label asp-for="Phonenumber" class="control-label"></label>
+        <input asp-for="Phonenumber" class="form-control" />
+        <span asp-validation-for="Phonenumber" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-2">
+        <label asp-for="Email" class="control-label"></label>
+        <input asp-for="Email" class="form-control" type="email" />
+        <span asp-validation-for="Email" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-2">
+        <label asp-for="Password" class="control-label"></label>
+        <input asp-for="Password" class="form-control" type="password" />
+        <span asp-validation-for="Password" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-3">
+        <label for="RegisterRoleSelect" class="control-label">Role</label>
+        <select id="RegisterRoleSelect" name="Roleid" class="form-control">
+            <option value="">Loading roles...</option>
+        </select>
+        <span asp-validation-for="Roleid" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <button type="submit" class="btn btn-success w-100">Register</button>
+    </div>
+
+    <div class="text-center mt-2">
+        <a href="javascript:void(0);" onclick="switchAuthTab('login')">Already have an account — Login</a>
+    </div>
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

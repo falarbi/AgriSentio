@@ -1,0 +1,122 @@
+﻿/* dashboard-custom.css — fixes for profile dropdown stacking, header sizing and removal of avatar name */
+
+:root {
+    --dashboard-welcome-size: 1.5rem; /* new bigger welcome size */
+    --dashboard-title-size: 1.1rem; /* page title reduced */
+}
+
+/* Ensure dropdown is visible above all dashboard cards */
+.profile-menu {
+    display: none !important;
+    opacity: 0 !important;
+    transform: translateY(-6px) scale(.98);
+    pointer-events: none !important;
+    transition: opacity 160ms ease, transform 160ms ease;
+    position: absolute;
+    right: 0;
+    top: calc(100% + 10px);
+    min-width: 200px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 20px 50px rgba(2,6,23,0.18);
+    border: 1px solid rgba(13,17,23,0.06);
+    z-index: 99999; /* very high so it sits above stat cards */
+    padding: 8px 6px;
+}
+
+    /* Visible state */
+    .profile-menu.show {
+        display: block !important;
+        opacity: 1 !important;
+        transform: translateY(0) scale(1);
+        pointer-events: auto !important;
+    }
+
+/* Prevent dropdown being clipped by overflow on ancestors */
+.main-content, .header-content, .content-area {
+    overflow: visible !important;
+    z-index: 1;
+}
+
+/* Remove username under avatar (explicit) */
+.profile-block .profile-name {
+    display: none !important;
+}
+
+/* Make big welcome much larger and match the main dashboard font weight */
+.big-welcome {
+    font-size: var(--dashboard-welcome-size) !important;
+    font-weight: 800 !important;
+    color: var(--neutral-800) !important;
+    margin-right: 18px;
+    white-space: nowrap;
+}
+
+/* Reduce the pageTitle size */
+#pageTitle {
+    font-size: var(--dashboard-title-size) !important;
+    font-weight: 700;
+    color: var(--neutral-800);
+}
+
+/* Ensure header and its children allow visible overflow for dropdown */
+.main-header {
+    position: relative;
+    z-index: 2;
+    overflow: visible !important;
+}
+
+/* Defensive: if other styles set transform/overflow on parent elements, make them visible here */
+.dashboard-container, body {
+    -webkit-transform: none !important;
+    transform: none !important;
+}
+
+/* Small tweaks for profile-menu items */
+.profile-menu .profile-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    color: var(--neutral-700);
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+    background: transparent;
+}
+
+    .profile-menu .profile-item:hover,
+    .profile-menu .profile-item:focus {
+        background: rgba(5,150,105,0.04);
+        color: var(--primary-green-dark);
+        outline: none;
+    }
+.action-card .feature-icon,
+.action-card .feature-icon i {
+    margin: 0 auto !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+/* mobile responsiveness */
+@media (max-width: 768px) {
+    :root {
+        --dashboard-welcome-size: 1.15rem;
+        --dashboard-title-size: 1rem;
+    }
+
+    .profile-menu {
+        right: 8px;
+        left: 8px;
+        top: calc(100% + 8px);
+    }
+
+}
+.sidebar-nav a,
+.sidebar-nav a:link,
+.sidebar-nav a:visited,
+.sidebar-nav a:hover,
+.sidebar-nav a:focus,
+.sidebar-nav a:active {
+    text-decoration: none !important;
+}

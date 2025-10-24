@@ -1,0 +1,176 @@
+﻿/* Button & interactive hover animations
+   Add this file to your project and include it after main.css:
+   <link rel="stylesheet" href="~/css/button-animations.css" asp-append-version="true" />
+   or copy the rules into the bottom of main.css.
+*/
+
+/* Common variables (kept small so these rules can be imported safely) */
+:root {
+    --btn-hover-translate: -6px;
+    --btn-hover-scale: 1.02;
+    --btn-hover-shadow: 0 18px 40px rgba(2,6,23,0.12);
+    --btn-focus-ring: rgba(5,150,105,0.16);
+    --sheen-color: rgba(255,255,255,0.20);
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .btn, .btn-small, .action-card, .feature-card, .nav-item, .profile-block {
+        transition: none !important;
+        transform: none !important;
+    }
+
+        .feature-card::before, .btn::before, .action-card::before {
+            display: none !important;
+        }
+}
+
+/* Make all buttons position:relative so sheen/pseudo elements align */
+.btn, .btn-small, .action-card, .feature-card, .nav-item, .profile-block {
+    position: relative;
+    -webkit-tap-highlight-color: transparent;
+    backface-visibility: hidden;
+    transform: translateZ(0);
+    outline: none;
+}
+
+/* Base transition for interactive elements */
+.btn, .btn-small, .action-card, .feature-card {
+    transition: transform 220ms cubic-bezier(.2,.9,.2,1), box-shadow 220ms cubic-bezier(.2,.9,.2,1), filter 180ms ease;
+}
+
+    /* Sheen effect for .btn and .feature-card and .action-card */
+    .btn::before,
+    .feature-card::before,
+    .action-card::before {
+        content: "";
+        position: absolute;
+        top: -40%;
+        left: -120%;
+        width: 60%;
+        height: 200%;
+        background: linear-gradient(90deg, transparent 0%, var(--sheen-color) 50%, transparent 100%);
+        transform: rotate(-18deg);
+        transition: left 480ms cubic-bezier(.2,.9,.2,1);
+        pointer-events: none;
+        opacity: 0.95;
+    }
+
+    /* Hover & focus states for primary buttons */
+    .btn:hover,
+    .btn:focus,
+    .btn-small:hover,
+    .btn-small:focus {
+        transform: translateY(var(--btn-hover-translate)) scale(var(--btn-hover-scale));
+        box-shadow: var(--btn-hover-shadow);
+    }
+
+    /* Active press feedback */
+    .btn:active,
+    .btn-small:active,
+    .action-card:active,
+    .feature-card:active {
+        transform: translateY(0) scale(0.985);
+        transition-duration: 120ms;
+        box-shadow: 0 8px 18px rgba(2,6,23,0.12);
+    }
+
+    /* Make sheen slide on hover for buttons/cards */
+    .btn:hover::before,
+    .btn:focus::before,
+    .feature-card:hover::before,
+    .feature-card:focus::before,
+    .action-card:hover::before,
+    .action-card:focus::before {
+        left: 120%;
+    }
+
+    /* Focus ring for accessibility */
+    .btn:focus,
+    .btn-small:focus,
+    .action-card:focus,
+    .feature-card:focus,
+    .nav-item:focus,
+    .profile-block:focus {
+        box-shadow: 0 8px 28px rgba(2,6,23,0.08), 0 0 0 4px var(--btn-focus-ring);
+        outline: none;
+    }
+
+/* Small button specific polish */
+.btn-small {
+    transition: transform 180ms cubic-bezier(.2,.9,.2,1), box-shadow 180ms ease;
+}
+
+    .btn-small:hover {
+        transform: translateY(-4px) scale(1.01);
+    }
+
+/* Action-card hover polish (tiles) */
+.action-card,
+.feature-card {
+    will-change: transform;
+    transition: transform 260ms cubic-bezier(.2,.9,.2,1), box-shadow 260ms cubic-bezier(.2,.9,.2,1);
+}
+
+    .action-card:hover,
+    .feature-card:hover {
+        transform: translateY(-8px) scale(1.008);
+        box-shadow: 0 24px 48px rgba(2,6,23,0.10);
+    }
+
+/* Add subtle floating animation for stat cards on hover */
+.stat-card {
+    transition: transform 260ms cubic-bezier(.2,.9,.2,1), box-shadow 260ms ease;
+}
+
+    .stat-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 20px 48px rgba(2,6,23,0.08);
+    }
+
+/* Nav item subtle shift on hover (left padding effect preserved) */
+.nav-item {
+    transition: padding-left 160ms cubic-bezier(.2,.9,.2,1), background 160ms ease, color 160ms ease;
+}
+
+    .nav-item:hover {
+        padding-left: 24px;
+        transform: translateZ(0);
+    }
+
+/* Profile block hover/click affordance */
+.profile-block:hover .profile-avatar,
+.profile-block:focus .profile-avatar {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 12px 32px rgba(2,6,23,0.12);
+}
+
+.ripple-effect {
+    position: absolute;
+    border-radius: 50%;
+    transform: scale(0);
+    animation: ripple 600ms ease-out;
+    background: rgba(255,255,255,0.35);
+    pointer-events: none;
+    z-index: 10;
+}
+
+@keyframes ripple {
+    to {
+        transform: scale(4);
+        opacity: 0;
+    }
+}
+
+/* Make sure anchor-based action-cards don't show default link focus underline */
+.action-card a, .action-card, .feature-card, .btn, .btn-small {
+    text-decoration: none;
+}
+
+/* Small responsive tweak for mobile to keep animations subtle */
+@media (max-width: 768px) {
+    .btn:hover, .btn-small:hover, .action-card:hover, .feature-card:hover {
+        transform: translateY(-3px) scale(1.005);
+        box-shadow: 0 10px 28px rgba(2,6,23,0.08);
+    }
+}

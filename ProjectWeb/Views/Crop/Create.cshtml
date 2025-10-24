@@ -1,0 +1,36 @@
+﻿@model ProjectWeb.Models.Data.ViewModels.CropViewModel
+
+
+@{
+    ViewData["Title"] = "Create Crop";
+    ViewData["HeroTitle"] = "Add a Crop";
+    Layout = "~/Views/Shared/_FormsLayout.cshtml";
+}
+
+<h2 class="h4" style="margin-bottom:6px">Create Crop</h2>
+
+<form asp-action="Create" method="post">
+    @Html.AntiForgeryToken()
+
+    <div class="mb-3">
+        <label asp-for="Cropname" class="form-label"></label>
+        <input asp-for="Cropname" class="form-control" />
+        <span asp-validation-for="Cropname" class="text-danger"></span>
+    </div>
+
+    <input asp-for="Farmerid" type="hidden" />
+
+    <div class="mb-3">
+        <button type="submit" class="btn btn-primary">Create</button>
+        <a asp-action="ForFarmer" class="btn btn-secondary">Cancel</a>
+    </div>
+</form>
+<div class="text-bg-secondary">
+    <a asp-action="Dashboard" asp-controller="Farmer">Back to Dashboard</a>
+</div>
+
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+

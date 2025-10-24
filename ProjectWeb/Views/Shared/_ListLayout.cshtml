@@ -1,0 +1,85 @@
+﻿@*
+  _ListLayout.cshtml
+  Layout tailored for list/index pages (resource tables such as Crops, Farmers, Diseases).
+  Adds a default "Back to Dashboard" button in header actions that resolves based on session role.
+*@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>@ViewData["Title"] - Agri‑Sentio</title>
+
+    <link rel="stylesheet" href="~/css/main.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/list.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+    @RenderSection("Styles", required: false)
+</head>
+<body class="list-layout">
+    <aside class="sidebar" role="navigation" aria-label="Primary navigation">
+        <div class="sidebar-inner">
+            <a class="logo" asp-controller="Home" asp-action="Index">
+                <i class="fas fa-leaf"></i>
+                <span>Agri‑Sentio</span>
+            </a>
+
+            <nav class="sidebar-nav">
+                <a asp-controller="Farmer" asp-action="Dashboard" class="nav-item">Overview</a>
+                <a asp-controller="Crop" asp-action="ForFarmer" class="nav-item">Crops</a>
+                <a asp-controller="Farmer" asp-action="Insights" class="nav-item">Insights</a>
+            </nav>
+        </div>
+    </aside>
+
+    <main class="main-content" role="main" aria-labelledby="pageTitle">
+        <header class="list-header">
+            <div class="container">
+                <div class="header-row">
+                    <h1 id="pageTitle" class="page-title">@ViewData["Title"]</h1>
+                    <div class="header-actions">
+                        @{
+                            // Resolve dashboard based on session role
+                            var role = Context?.Session?.GetString("Role") ?? "";
+                            string dashboardController = role.Equals("Officer", StringComparison.OrdinalIgnoreCase) ? "Officer"
+                            : role.Equals("Farmer", StringComparison.OrdinalIgnoreCase) ? "Farmer"
+                            : "Home";
+                            string dashboardAction = dashboardController == "Home" ? "Index" : "Dashboard";
+                        }
+
+                        @* Render per-page actions if provided; otherwise show default Back to Dashboard button *@
+                        @if (IsSectionDefined("HeaderActions"))
+                        {
+                            @RenderSection("HeaderActions")
+                        }
+                        else
+                        {
+                            <a asp-controller="@dashboardController" asp-action="@dashboardAction" class="btn btn-secondary">Back to Dashboard</a>
+                        }
+                    </div>
+                </div>
+
+                <div class="breadcrumb">
+                    <a asp-controller="Home" asp-action="Index">Home</a>
+                    <span class="sep">/</span>
+                    <span>@ViewData["Title"]</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="container list-content">
+            <div class="list-card">
+                @RenderBody()
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <small>&copy; @DateTime.UtcNow.Year Agri‑Sentio</small>
+        </div>
+    </footer>
+
+    <script src="~/js/app.js" asp-append-version="true"></script>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>
